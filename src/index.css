@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-char: #0d0f12;
+  --color-char-2: #131720;
+  --color-char-3: #1a1f29;
+  --color-line: #262d3a;
+  --color-steel: #9aa6b8;
+  --color-snow: #eef2f7;
+
+  --color-volt: #facc15;
+  --color-volt-2: #fde047;
+  --color-volt-deep: #eab308;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-char);
+    color: var(--color-snow);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-volt);
+    color: #000;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-char);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1140px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .btn-volt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.95rem 1.6rem;
+    font-weight: 700;
+    color: #1a1500;
+    background: linear-gradient(120deg, var(--color-volt), var(--color-volt-2));
+    box-shadow: 0 12px 30px -12px rgba(250, 204, 21, 0.7);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  }
+  .btn-volt:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 18px 44px -14px rgba(250, 204, 21, 0.85);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.95rem 1.6rem;
+    font-weight: 700;
+    color: var(--color-snow);
+    border: 1px solid var(--color-line);
+    background: rgba(255, 255, 255, 0.02);
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+  .btn-outline:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-volt);
+    background: rgba(250, 204, 21, 0.08);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-volt);
+  }
+
+  .card {
+    border: 1px solid var(--color-line);
+    background: linear-gradient(180deg, var(--color-char-2), var(--color-char));
+    border-radius: 1rem;
+  }
+
+  .di {
+    width: 100%;
+    border-radius: 0.75rem;
+    background: var(--color-char);
+    border: 1px solid var(--color-line);
+    color: var(--color-snow);
+    padding: 0.8rem 0.95rem;
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .di::placeholder {
+    color: #5d6678;
+  }
+  .di:focus {
+    outline: none;
+    border-color: var(--color-volt);
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.2);
+  }
+}
+
+/* Subtle electrical grid texture behind the hero */
+.grid-glow {
+  background-image: linear-gradient(rgba(250, 204, 21, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250, 204, 21, 0.06) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
